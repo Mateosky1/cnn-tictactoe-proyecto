@@ -1,109 +1,86 @@
-# Red neuronal pura para 5x5 con 4 en raya
+# Search-free self-play RL on a solved game: the (5,5,4) m,n,k-game
 
-Una CNN residual aprende a jugar solo con partidas contra sí misma (self-play + PPO).
-**No usa búsqueda de ningún tipo** (ni MCTS, ni minimax, ni el Oracle) para entrenar ni para jugar.
-El Oracle (minimax exacto con límite de tiempo) se usa únicamente para medir a la red.
+A residual policy–value network learns four-in-a-row on a 5×5 board **only from self-play**
+(PPO + GAE), with **no search, no teacher and no hand-crafted features**, and plays with a single
+forward pass. Because the game is small enough to be **solved exactly** (it is a draw), the agent
+is evaluated against ground truth instead of against other programs.
 
-La documentación completa (código, red, entrenamiento, función de pérdida, resultados y gráficas)
-está en `docs/DOCUMENTACION.docx`.
+> Documentación en español: [`docs/`](docs/) · Play in the browser: [`web/`](web/)
 
-## Estructura
+## Main results
 
+| Agent | Exact opening accuracy¹ | Exact accuracy, 5–20 stones³ | Avoidable losses vs. perfect play² |
+|---|---|---|---|
+| Policy network, single pass (5 seeds) | **91.6 ± 0.3 %** | 91.1 ± 0.2 % | 9.1 ± 2.5 % |
+| + averaging over the 8 board symmetries | **92.4 ± 0.3 %** | 92.7 ± 0.2 % | 8.2 % |
+| Alpha-beta search, depth 4 | 79.2 % | **98.0 %** | 15.6 % |
+| Tactical heuristic (win > block > center) | 76.6 % | 67.0 % | 68.1 % |
+
+¹ On all 9,470 decisive positions with up to four stones (10,660 symmetry-distinct positions solved).
+² 1,000 paired games against an exact solver; losses from openings that were drawn or won. The symmetry-averaging figure is for the first seed (11.9 % with a single pass).
+
+³ 6,805 decisive positions sampled independently of the agents (`analisis/posiciones_profundas.py`). Deeper in the game the ranking reverses: shallow search is nearly perfect on tactical positions, while the search-free policy still misses some one-move wins and blocks.
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `app/` | Game rules, network (`az_resnet_model.py`), inference (`inferencia.py`), console play |
+| `training/` | Vectorized self-play engine, PPO trainer, tests, purity audit |
+| `analisis/` | Exact solver in C (`solver.c`), opening table, exact evaluation |
+| `evaluacion/` | Time-limited minimax opponent and 1,000-game evaluation |
+| `experimentos/` | Reproducible runs: seeds, ablations, scaling study |
+| `interfaz/` | Desktop GUI: watch the network play, or play against it |
+| `web/` | Browser demo: play against the network with every move graded by the exact solver |
+| `tests/` | `pytest` suite: rules, solver vs. brute force, symmetry equivariance, purity audit |
+| `modelos/`, `resultados/` | Checkpoints, training logs and every game record |
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+
+python training/test_selfplay_vec.py            # engine tests
+python training/AUDIT_AZ_NOSEARCH_RESNET.py     # verifies training/inference use no search
+python interfaz/app_gui.py                      # GUI
 ```
-app/
-  game_rules.py                 reglas del 5x5 con 4 en raya
-  az_resnet_model.py            la red (CNN residual, política + valor)
-  inferencia.py                 cómo elige jugada la red: pura (1 forward) o con simetrías
-  jugar_az_nosearch_resnet.py   jugar contra la red en consola
-training/
-  train_az_nosearch_v23.py      entrenamiento (self-play + PPO/GAE)
-  selfplay_vec.py               motor de self-play vectorizado + GAE
-  test_selfplay_vec.py          pruebas del motor
-  AUDIT_AZ_NOSEARCH_RESNET.py   auditoría de pureza (entrenamiento e inferencia sin búsqueda)
-evaluacion/
-  oracle_minimax.py             el Oracle (solo para evaluar)
-  partidas_vs_oracle.py         1000 partidas por enfrentamiento, en paralelo y reanudable
-  graficas.py                   todas las gráficas
-interfaz/
-  app_gui.py                    interfaz grafica: red vs Oracle, tu vs red, resultados
-docs/
-  generar_documentacion.py      genera docs/DOCUMENTACION.docx
-  DOCUMENTACION.docx
-modelos/
-  largo1_gen500.pt              primer checkpoint (update 500)
-  largo1_final.pt               último checkpoint (update 6466)
-resultados/
-  entrenamiento/                log_largo1.txt, history.json, purity_manifest.json
-  partidas/                     resultados contra el Oracle (se llena al correr las partidas)
-  graficas/                     gráficas generadas
-```
 
-## Instalación
+Train the main configuration (90 minutes on one GPU):
 
-```
-pip install torch numpy matplotlib python-docx
-```
-
-## Pasos
-
-Windows (PowerShell) usa `cd ..\docs`; Mac/Linux usa `cd ../docs`.
-
-**1. Verificar el código**
-```
+```bash
 cd training
-python test_selfplay_vec.py
-python AUDIT_AZ_NOSEARCH_RESNET.py
+python train_az_nosearch_v23.py --preset full --games 512 --minutes 90 --seed 1 --out largo1
 ```
 
-**2. Entrenamiento** (solo si quieres repetirlo; `largo1` ya está entrenado con esto)
-```
-cd training
-python train_az_nosearch_v23.py --preset full --games 512 --minutes 90 --seed 1 --eval-every 500 --out largo1
+Exact evaluation (requires a C compiler; the solver builds itself on first use):
+
+```bash
+cd analisis
+python tabla_aperturas.py                                   # exact opening table (~25 min, once)
+python evaluar_aperturas.py --agentes red:largo1_final red:largo1_final:sim alfabeta:4
+python partidas_exactas.py --agente red:largo1_final --rival perfecto --partidas 1000
 ```
 
-**3. Partidas contra el Oracle**: primer y último checkpoint × Oracle 2/4/10 s × 1000 partidas
-```
-cd evaluacion
-python partidas_vs_oracle.py --procesos 6
-```
-- `--procesos`: usa como máximo uno por núcleo libre. Si los procesos compiten por la CPU, el Oracle piensa menos dentro de su tiempo.
-- Es **reanudable**: si se corta, vuelve a correr el mismo comando y sigue donde quedó.
-- Por defecto la red juega en modo `simetrias`. Para el modo puro: `--modo pura`.
-- Prueba corta antes de lo largo: `python partidas_vs_oracle.py --modelos largo1_final --tiempos 2 --partidas 20`
+Seeds, ablations and the scaling study: see [`experimentos/README.md`](experimentos/README.md).
 
-**4. Gráficas**
+## Play against it in the browser
+
+`web/index.html` is a self-contained demo: the network runs in plain JavaScript (one forward pass per move, no libraries) and an exact solver grades every move, yours and the network's. Open the file directly, or see the hosted version at <https://mateosky1.github.io/cnn-tictactoe-proyecto/web/> once GitHub Pages is enabled. `node web/prueba_nucleo.js` checks the JavaScript network and solver against PyTorch and the C solver.
+
+## Tests and reproduction
+
 ```
-cd evaluacion
-python graficas.py
+pytest -q                      # rules, exact solver vs. brute force, network symmetries, purity audit
+python reproducir.py --rapido  # rebuild the exact tables and accuracies (minutes)
+python reproducir.py           # also replays every 1,000-game match against the perfect opponent (hours)
 ```
 
-**5. Documento Word con los resultados**
-```
-cd docs
-python generar_documentacion.py
-```
+## Purity
 
-**6. Jugar contra la red**
-```
-cd app
-python jugar_az_nosearch_resnet.py --model largo1_final --simetrias
-```
+The solver, minimax and MCTS code live only in `analisis/` and `evaluacion/` and are used only to
+measure the agent. `training/AUDIT_AZ_NOSEARCH_RESNET.py` statically checks that the training and
+inference code never import or call them, and every checkpoint stores a manifest of these conditions.
 
-**7. Interfaz grafica**
-```
-python interfaz/app_gui.py
-```
-- *Red vs Oracle*: elige 2/4/10 s, checkpoint, modo de la red, quien empieza y jugadas al azar.
-  Muestra en vivo lo que piensa la red (mapa de calor), su evaluacion, los nodos y el tiempo del
-  Oracle (y si resolvio exacto o se quedo sin tiempo), graficas de la partida y el marcador de la sesion.
-  Tambien juega series de 10 partidas y guarda partidas en `resultados/partidas_interfaz/`.
-- *Tu vs Red*: haz clic para jugar; puedes ver lo que jugaria la red y deshacer.
-- *Resultados*: las 1000 partidas por enfrentamiento y las curvas del entrenamiento.
-- Atajos: Espacio jugar/pausa, N siguiente jugada, R reiniciar, 1/2/3 Oracle 2/4/10 s, H mapa de calor, U deshacer.
-- Usa tkinter (viene con Python). En Mac con Python de Homebrew: `brew install python-tk`.
+## License
 
-## Modo `--simetrias` (no es búsqueda)
-
-La misma red recibe en **un solo forward** (lote de 8) el tablero en sus 8 rotaciones y reflejos.
-Cada salida se devuelve a la orientación real y se promedian las log-probabilidades.
-No se simula ninguna jugada ni se mira el futuro. Sin la opción, la red juega con 1 forward + argmax legal.
+MIT. See [`LICENSE`](LICENSE).
