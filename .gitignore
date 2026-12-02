@@ -1,0 +1,18 @@
+# entornos y caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# bibliotecas compiladas del solver (se generan solas)
+analisis/libsolver.*
+analisis/solver.dll
+# checkpoints intermedios (se conservan solo los finales y los de la corrida principal)
+modelos/*_gen*.pt
+!modelos/largo1_gen500.pt
+# borradores que no van al repositorio
+paper/
+.pytest_cache/
+para_enviar.zip
+
+# script de figuras del borrador (no va al repositorio)
+analisis/generar_paper.py
