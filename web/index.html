@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search-free policy vs. exact solver — (5,5,4)</title>
+<style>
+  :root { --bg:#050806; --panel:#0b120d; --line:#173a22; --green:#39ff7a; --dim:#5fae7a; --red:#ff5468; --grey:#8a968e; --amber:#ffc24a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:#d7f5e0; font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  header { padding:18px 20px 6px; max-width:1040px; margin:auto; }
+  h1 { margin:0; font-size:19px; color:var(--green); letter-spacing:.5px; font-weight:600; }
+  header p { margin:6px 0 0; color:var(--dim); max-width:760px; }
+  main { display:flex; flex-wrap:wrap; gap:20px; max-width:1040px; margin:auto; padding:14px 20px 30px; align-items:flex-start; }
+  #tablero { display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(5,1fr); gap:6px; width:min(92vw,470px); aspect-ratio:1; }
+  .celda { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:8px; cursor:pointer;
+           display:flex; align-items:center; justify-content:center; font-size:clamp(26px,7vw,44px); font-weight:700;
+           transition:border-color .15s, box-shadow .15s, background .15s; overflow:hidden; padding:0; min-height:0; line-height:1; color:inherit; font-family:inherit; }
+  .celda:hover:not(:disabled) { border-color:var(--green); box-shadow:0 0 12px #39ff7a55; }
+  .celda:disabled { cursor:default; }
+  .celda:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+  .x { color:var(--green); text-shadow:0 0 14px #39ff7a99; }
+  .o { color:#e9fff0; text-shadow:0 0 12px #ffffff55; }
+  .ultima { border-color:var(--amber); }
+  .gana { background:#103a1e; border-color:var(--green); box-shadow:0 0 18px #39ff7a88; }
+  .ficha { animation:pop .18s ease-out; }
+  @keyframes pop { from { transform:scale(.3); opacity:0; } to { transform:scale(1); opacity:1; } }
+  .barra { position:absolute; left:0; bottom:0; width:100%; background:#39ff7a33; pointer-events:none; }
+  .pct { position:absolute; top:3px; left:5px; font-size:10px; color:var(--dim); font-weight:400; }
+  .marca { position:absolute; top:4px; right:5px; width:9px; height:9px; border-radius:50%; }
+  .v1 { background:var(--green); } .v0 { background:var(--grey); } .v-1 { background:var(--red); }
+  aside { flex:1 1 320px; min-width:290px; display:flex; flex-direction:column; gap:12px; }
+  .caja { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .caja h2 { margin:0 0 8px; font-size:12px; color:var(--dim); text-transform:uppercase; letter-spacing:1.2px; font-weight:600; }
+  .fila { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  button.op, label.op { background:transparent; color:#d7f5e0; border:1px solid var(--line); border-radius:6px; padding:6px 10px; cursor:pointer; font:inherit; }
+  button.op:hover, label.op:hover { border-color:var(--green); }
+  button.op.activo { background:#103a1e; border-color:var(--green); color:var(--green); }
+  label.op input { accent-color:#39ff7a; margin-right:6px; }
+  #estado { font-size:15px; color:var(--green); min-height:22px; }
+  .medidor { height:10px; background:#12241a; border-radius:5px; position:relative; margin:6px 0 4px; }
+  .medidor i { position:absolute; top:-3px; width:4px; height:16px; background:var(--green); border-radius:2px; transition:left .25s; box-shadow:0 0 8px #39ff7a; }
+  .escala { display:flex; justify-content:space-between; color:var(--grey); font-size:11px; }
+  #registro { max-height:210px; overflow:auto; margin:0; padding:0; list-style:none; font-size:13px; }
+  #registro li { display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px dashed #12241a; }
+  .ok { color:var(--green); } .mal { color:var(--red); } .pend { color:var(--grey); }
+  .leyenda { color:var(--grey); font-size:12px; display:flex; gap:12px; flex-wrap:wrap; }
+  .leyenda span::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; background:currentColor; }
+  small { color:var(--grey); }
+  @media (prefers-reduced-motion:reduce) { .ficha { animation:none; } .medidor i { transition:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Search-free policy vs. exact solver</h1>
+  <p>Four in a row on a 5×5 board. The network answers with a single forward pass, with no search, running in your browser.
+     An exact solver grades every move, yours and the network's. With perfect play the game is a draw.</p>
+</header>
+<main>
+  <div id="tablero" role="grid" aria-label="Board"></div>
+  <aside>
+    <div class="caja">
+      <div id="estado" aria-live="polite">Loading network…</div>
+      <div class="fila" style="margin-top:10px">
+        <button class="op" id="ladoX">I play X (first)</button>
+        <button class="op" id="ladoO">I play O (second)</button>
+        <button class="op" id="auto">Network vs. itself</button>
+      </div>
+      <div class="fila" style="margin-bottom:0">
+        <label class="op"><input type="checkbox" id="sim">Average over 8 symmetries</label>
+        <label class="op"><input type="checkbox" id="verPol" checked>Show policy</label>
+        <label class="op"><input type="checkbox" id="verEx">Show exact values</label>
+      </div>
+    </div>
+    <div class="caja">
+      <h2>Network's value estimate (for X)</h2>
+      <div class="medidor"><i id="aguja" style="left:50%"></i></div>
+      <div class="escala"><span>O wins</span><span>draw</span><span>X wins</span></div>
+      <div style="margin-top:8px">Exact value: <b id="exacto">—</b></div>
+    </div>
+    <div class="caja">
+      <h2>Moves graded by the solver</h2>
+      <ul id="registro"></ul>
+      <div style="margin-top:8px">Value-losing moves — you: <b id="errTu">0</b> · network: <b id="errRed">0</b></div>
+    </div>
+    <div class="caja leyenda">
+      <span style="color:var(--green)">move wins</span><span style="color:var(--grey)">move draws</span><span style="color:var(--red)">move loses</span>
+      <small style="flex-basis:100%">Bars and percentages: the network's policy. Dots: exact value of each move for the player to move.
+      The solver is never shown to the network.</small>
+    </div>
+  </aside>
+</main>
+<script src="red.js"></script>
+<script src="aperturas.js"></script>
+<script src="nucleo.js"></script>
+<script>
+(function () {
+  'use strict';
+  var N = Nucleo, SIM = RED_META.simetrias, red = N.cargarRed(RED_META, RED_B64);
+  var $ = function (id) { return document.getElementById(id); };
+  var S, cache = new Map(), pendientes = new Map(), turnoId = 0;
+
+  // The exact solver runs in a Web Worker so that the page never freezes on early positions.
+  var worker = null;
+  try {
+    var fuente = '(' + NUCLEO_FUENTE.toString() + ')(self);Nucleo.prepararSim(' + JSON.stringify(SIM) + ');' +
+      'onmessage=function(e){postMessage({k:e.data.k,v:Nucleo.jugadasExactas(e.data.b,e.data.p)});};';
+    worker = new Worker(URL.createObjectURL(new Blob([fuente], { type: 'text/javascript' })));
+    worker.onmessage = function (e) { resolver(e.data.k, e.data.v); };
+    worker.onerror = function () { worker = null; };
+  } catch (err) { worker = null; }
+  N.prepararSim(SIM);
+
+  function clave(b, p) { return b.join('') + p; }
+  function resolver(k, v) { cache.set(k, v); (pendientes.get(k) || []).forEach(function (f) { f(v); }); pendientes.delete(k); }
+  function exactas(b, p, f) {                       // exact value of every move, asynchronously
+    var k = clave(b, p);
+    if (cache.has(k)) return f(cache.get(k));
+    if (pendientes.has(k)) return pendientes.get(k).push(f);
+    pendientes.set(k, [f]);
+    var fichas = b.filter(function (x) { return x; }).length;
+    if (fichas <= 4) return resolver(k, N.veredicto(b, p, APERTURAS, SIM));
+    if (worker) worker.postMessage({ k: k, b: b, p: p });
+    else setTimeout(function () { resolver(k, N.jugadasExactas(b, p)); }, 30);
+  }
+
+  function nueva(modo) {
+    turnoId++;
+    S = { board: new Array(25).fill(0), turno: 1, modo: modo, humano: modo === 'X' ? 1 : (modo === 'O' ? 2 : 0),
+          registro: [], ultima: -1, analisis: null, fin: null };
+    ['ladoX', 'ladoO', 'auto'].forEach(function (id) { $(id).classList.remove('activo'); });
+    $(modo === 'X' ? 'ladoX' : (modo === 'O' ? 'ladoO' : 'auto')).classList.add('activo');
+    avanzar();
+  }
+
+  function jugar(c) {
+    if (S.fin || S.board[c] !== 0) return;
+    var antes = S.board.slice(), p = S.turno, esRed = p !== S.humano;
+    var entrada = { n: S.registro.length + 1, p: p, c: c, red: esRed, nota: null };
+    S.registro.push(entrada);
+    var partida = turnoId;
+    exactas(antes, p, function (v) {
+      if (partida !== turnoId) return;
+      var mejor = Math.max.apply(null, v.filter(function (x) { return x !== null; }));
+      entrada.nota = v[c] === mejor ? 'ok' : (mejor === 1 ? (v[c] === 0 ? 'win → draw' : 'win → loss') : 'draw → loss');
+      pintarRegistro();
+    });
+    S.board[c] = p; S.ultima = c; S.turno = 3 - p;
+    avanzar();
+  }
+
+  function avanzar() {
+    var e = N.estado(S.board);
+    S.fin = e.fin ? e : null;
+    S.analisis = e.fin ? null : N.jugadaRed(red, S.board, S.turno, $('sim').checked);
+    pintar();
+    if (e.fin) return;
+    var partida = turnoId;
+    exactas(S.board, S.turno, function () { if (partida === turnoId) pintar(); });
+    if (S.turno !== S.humano) {
+      var mov = S.analisis.jugada;
+      setTimeout(function () { if (partida === turnoId && !S.fin) jugar(mov); }, S.modo === 'auto' ? 650 : 380);
+    }
+  }
+
+  function nombre(c) { return 'abcde'[c % 5] + (5 - Math.floor(c / 5)); }
+
+  function pintar() {
+    var t = $('tablero'), ex = S.fin ? null : cache.get(clave(S.board, S.turno));
+    t.innerHTML = '';
+    for (var c = 0; c < 25; c++) (function (c) {
+      var d = document.createElement('button'), v = S.board[c];
+      d.className = 'celda' + (c === S.ultima ? ' ultima' : '') + (S.fin && S.fin.linea && S.fin.linea.indexOf(c) >= 0 ? ' gana' : '');
+      d.setAttribute('aria-label', nombre(c) + (v ? (v === 1 ? ' X' : ' O') : ' empty'));
+      d.disabled = !!v || !!S.fin || S.turno !== S.humano;
+      if (v) {
+        d.innerHTML = '<span class="' + (v === 1 ? 'x' : 'o') + (c === S.ultima ? ' ficha' : '') + '">' + (v === 1 ? '✕' : '◯') + '</span>';
+      } else if (!S.fin) {
+        var h = '';
+        if ($('verPol').checked && S.analisis) {
+          var pr = S.analisis.probs[c];
+          h += '<span class="barra" style="height:' + (100 * pr).toFixed(1) + '%"></span>';
+          if (pr >= 0.01) h += '<span class="pct">' + Math.round(100 * pr) + '%</span>';
+        }
+        if ($('verEx').checked && ex && ex[c] !== null) h += '<span class="marca v' + ex[c] + '"></span>';
+        d.innerHTML = h;
+        d.onclick = function () { jugar(c); };
+      }
+      t.appendChild(d);
+    })(c);
+    var txt;
+    if (S.fin) txt = S.fin.ganador === 0 ? 'Draw.' : ((S.fin.ganador === 1 ? 'X' : 'O') + ' wins' + (S.humano ? (S.fin.ganador === S.humano ? ' — you beat the network!' : ' — the network wins.') : '.'));
+    else txt = S.turno === S.humano ? 'Your move (' + (S.turno === 1 ? 'X' : 'O') + ').' : 'Network to move (' + (S.turno === 1 ? 'X' : 'O') + ')…';
+    $('estado').textContent = txt;
+    if (S.analisis) { var vx = S.turno === 1 ? S.analisis.valor : -S.analisis.valor; $('aguja').style.left = 'calc(' + (50 + 50 * vx).toFixed(1) + '% - 2px)'; }
+    var et = '—';
+    if (S.fin) et = S.fin.ganador === 0 ? 'draw' : (S.fin.ganador === 1 ? 'X won' : 'O won');
+    else if (ex) {
+      var m = Math.max.apply(null, ex.filter(function (x) { return x !== null; })), quien = S.turno === 1 ? 'X' : 'O', otro = S.turno === 1 ? 'O' : 'X';
+      et = m === 0 ? 'draw with perfect play' : ((m === 1 ? quien : otro) + ' wins with perfect play');
+    } else et = 'solving…';
+    $('exacto').textContent = et;
+    pintarRegistro();
+  }
+
+  function pintarRegistro() {
+    var ul = $('registro'), eT = 0, eR = 0;
+    ul.innerHTML = '';
+    S.registro.forEach(function (r) {
+      var li = document.createElement('li'), cls = r.nota === null ? 'pend' : (r.nota === 'ok' ? 'ok' : 'mal');
+      if (r.nota && r.nota !== 'ok') { if (r.red) eR++; else eT++; }
+      li.innerHTML = '<span>' + r.n + '. ' + (r.p === 1 ? 'X' : 'O') + ' ' + nombre(r.c) + ' <small>' + (r.red ? 'network' : 'you') + '</small></span>' +
+                     '<span class="' + cls + '">' + (r.nota === null ? 'solving…' : (r.nota === 'ok' ? '✓ keeps the value' : '✗ ' + r.nota)) + '</span>';
+      ul.appendChild(li);
+    });
+    ul.scrollTop = ul.scrollHeight;
+    $('errTu').textContent = eT; $('errRed').textContent = eR;
+  }
+
+  $('ladoX').onclick = function () { nueva('X'); };
+  $('ladoO').onclick = function () { nueva('O'); };
+  $('auto').onclick = function () { nueva('auto'); };
+  $('sim').onchange = function () { if (!S.fin) { S.analisis = N.jugadaRed(red, S.board, S.turno, $('sim').checked); pintar(); } };
+  $('verPol').onchange = pintar; $('verEx').onchange = pintar;
+  nueva('X');
+})();
+</script>
+</body>
+</html>
