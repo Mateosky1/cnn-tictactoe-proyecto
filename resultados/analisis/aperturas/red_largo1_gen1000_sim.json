@@ -1,0 +1,30 @@
+{
+ "posiciones": 10660,
+ "decisivas": 9470,
+ "precision_todas": 85.43,
+ "precision_decisivas": 83.6,
+ "errores": 1553,
+ "por_fichas": {
+  "0": {
+   "decisivas": 0,
+   "precision": null
+  },
+  "1": {
+   "decisivas": 5,
+   "precision": 100.0
+  },
+  "2": {
+   "decisivas": 71,
+   "precision": 95.77
+  },
+  "3": {
+   "decisivas": 731,
+   "precision": 79.89
+  },
+  "4": {
+   "decisivas": 8663,
+   "precision": 83.8
+  }
+ },
+ "agente": "red:largo1_gen1000:sim"
+}

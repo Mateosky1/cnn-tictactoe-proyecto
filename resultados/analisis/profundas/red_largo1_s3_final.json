@@ -1,0 +1,518 @@
+{
+ "total": {
+  "posiciones": 9600,
+  "decisivas": 6805,
+  "aciertos_decisivas": 6195,
+  "precision_decisivas": 91.04,
+  "valor_medio": {
+   "gana": 0.608,
+   "tablas": -0.021,
+   "pierde": -0.583
+  },
+  "signo_correcto": 90.39,
+  "error_abs_medio": 0.313
+ },
+ "por_fuente": {
+  "azar": {
+   "posiciones": 4800,
+   "decisivas": 3608,
+   "aciertos_decisivas": 3267,
+   "precision_decisivas": 90.55,
+   "valor_medio": {
+    "gana": 0.61,
+    "tablas": -0.019,
+    "pierde": -0.5
+   },
+   "signo_correcto": 90.24,
+   "error_abs_medio": 0.348,
+   "por_fichas": {
+    "5": {
+     "posiciones": 300,
+     "decisivas": 232,
+     "aciertos_decisivas": 196,
+     "precision_decisivas": 84.48,
+     "valor_medio": {
+      "gana": 0.48,
+      "tablas": -0.033,
+      "pierde": -0.621
+     },
+     "signo_correcto": 97.14,
+     "error_abs_medio": 0.285
+    },
+    "6": {
+     "posiciones": 300,
+     "decisivas": 263,
+     "aciertos_decisivas": 226,
+     "precision_decisivas": 85.93,
+     "valor_medio": {
+      "gana": 0.697,
+      "tablas": 0.024,
+      "pierde": -0.291
+     },
+     "signo_correcto": 99.03,
+     "error_abs_medio": 0.26
+    },
+    "7": {
+     "posiciones": 300,
+     "decisivas": 226,
+     "aciertos_decisivas": 190,
+     "precision_decisivas": 84.07,
+     "valor_medio": {
+      "gana": 0.463,
+      "tablas": -0.039,
+      "pierde": -0.524
+     },
+     "signo_correcto": 91.28,
+     "error_abs_medio": 0.348
+    },
+    "8": {
+     "posiciones": 300,
+     "decisivas": 246,
+     "aciertos_decisivas": 224,
+     "precision_decisivas": 91.06,
+     "valor_medio": {
+      "gana": 0.678,
+      "tablas": 0.064,
+      "pierde": -0.38
+     },
+     "signo_correcto": 95.96,
+     "error_abs_medio": 0.297
+    },
+    "9": {
+     "posiciones": 300,
+     "decisivas": 225,
+     "aciertos_decisivas": 204,
+     "precision_decisivas": 90.67,
+     "valor_medio": {
+      "gana": 0.453,
+      "tablas": -0.072,
+      "pierde": -0.574
+     },
+     "signo_correcto": 87.18,
+     "error_abs_medio": 0.379
+    },
+    "10": {
+     "posiciones": 300,
+     "decisivas": 234,
+     "aciertos_decisivas": 219,
+     "precision_decisivas": 93.59,
+     "valor_medio": {
+      "gana": 0.721,
+      "tablas": 0.064,
+      "pierde": -0.486
+     },
+     "signo_correcto": 96.04,
+     "error_abs_medio": 0.272
+    },
+    "11": {
+     "posiciones": 300,
+     "decisivas": 217,
+     "aciertos_decisivas": 196,
+     "precision_decisivas": 90.32,
+     "valor_medio": {
+      "gana": 0.544,
+      "tablas": -0.087,
+      "pierde": -0.557
+     },
+     "signo_correcto": 87.91,
+     "error_abs_medio": 0.371
+    },
+    "12": {
+     "posiciones": 300,
+     "decisivas": 222,
+     "aciertos_decisivas": 205,
+     "precision_decisivas": 92.34,
+     "valor_medio": {
+      "gana": 0.737,
+      "tablas": 0.057,
+      "pierde": -0.426
+     },
+     "signo_correcto": 94.72,
+     "error_abs_medio": 0.281
+    },
+    "13": {
+     "posiciones": 300,
+     "decisivas": 203,
+     "aciertos_decisivas": 183,
+     "precision_decisivas": 90.15,
+     "valor_medio": {
+      "gana": 0.553,
+      "tablas": -0.005,
+      "pierde": -0.572
+     },
+     "signo_correcto": 88.76,
+     "error_abs_medio": 0.395
+    },
+    "14": {
+     "posiciones": 300,
+     "decisivas": 216,
+     "aciertos_decisivas": 199,
+     "precision_decisivas": 92.13,
+     "valor_medio": {
+      "gana": 0.723,
+      "tablas": -0.058,
+      "pierde": -0.339
+     },
+     "signo_correcto": 90.62,
+     "error_abs_medio": 0.309
+    },
+    "15": {
+     "posiciones": 300,
+     "decisivas": 207,
+     "aciertos_decisivas": 189,
+     "precision_decisivas": 91.3,
+     "valor_medio": {
+      "gana": 0.565,
+      "tablas": 0.048,
+      "pierde": -0.592
+     },
+     "signo_correcto": 88.17,
+     "error_abs_medio": 0.39
+    },
+    "16": {
+     "posiciones": 300,
+     "decisivas": 212,
+     "aciertos_decisivas": 193,
+     "precision_decisivas": 91.04,
+     "valor_medio": {
+      "gana": 0.696,
+      "tablas": -0.085,
+      "pierde": -0.388
+     },
+     "signo_correcto": 92.02,
+     "error_abs_medio": 0.316
+    },
+    "17": {
+     "posiciones": 300,
+     "decisivas": 212,
+     "aciertos_decisivas": 192,
+     "precision_decisivas": 90.57,
+     "valor_medio": {
+      "gana": 0.523,
+      "tablas": -0.049,
+      "pierde": -0.478
+     },
+     "signo_correcto": 87.12,
+     "error_abs_medio": 0.443
+    },
+    "18": {
+     "posiciones": 300,
+     "decisivas": 226,
+     "aciertos_decisivas": 214,
+     "precision_decisivas": 94.69,
+     "valor_medio": {
+      "gana": 0.653,
+      "tablas": -0.089,
+      "pierde": -0.296
+     },
+     "signo_correcto": 89.38,
+     "error_abs_medio": 0.362
+    },
+    "19": {
+     "posiciones": 300,
+     "decisivas": 233,
+     "aciertos_decisivas": 216,
+     "precision_decisivas": 92.7,
+     "valor_medio": {
+      "gana": 0.471,
+      "tablas": -0.047,
+      "pierde": -0.496
+     },
+     "signo_correcto": 81.08,
+     "error_abs_medio": 0.459
+    },
+    "20": {
+     "posiciones": 300,
+     "decisivas": 234,
+     "aciertos_decisivas": 221,
+     "precision_decisivas": 94.44,
+     "valor_medio": {
+      "gana": 0.55,
+      "tablas": -0.018,
+      "pierde": -0.265
+     },
+     "signo_correcto": 83.4,
+     "error_abs_medio": 0.409
+    }
+   }
+  },
+  "plausible": {
+   "posiciones": 4800,
+   "decisivas": 3197,
+   "aciertos_decisivas": 2928,
+   "precision_decisivas": 91.59,
+   "valor_medio": {
+    "gana": 0.605,
+    "tablas": -0.021,
+    "pierde": -0.662
+   },
+   "signo_correcto": 90.56,
+   "error_abs_medio": 0.277,
+   "por_fichas": {
+    "5": {
+     "posiciones": 300,
+     "decisivas": 194,
+     "aciertos_decisivas": 168,
+     "precision_decisivas": 86.6,
+     "valor_medio": {
+      "gana": 0.592,
+      "tablas": -0.137,
+      "pierde": -0.817
+     },
+     "signo_correcto": 95.85,
+     "error_abs_medio": 0.258
+    },
+    "6": {
+     "posiciones": 300,
+     "decisivas": 210,
+     "aciertos_decisivas": 185,
+     "precision_decisivas": 88.1,
+     "valor_medio": {
+      "gana": 0.826,
+      "tablas": 0.062,
+      "pierde": -0.759
+     },
+     "signo_correcto": 97.85,
+     "error_abs_medio": 0.173
+    },
+    "7": {
+     "posiciones": 300,
+     "decisivas": 188,
+     "aciertos_decisivas": 162,
+     "precision_decisivas": 86.17,
+     "valor_medio": {
+      "gana": 0.507,
+      "tablas": -0.087,
+      "pierde": -0.823
+     },
+     "signo_correcto": 92.09,
+     "error_abs_medio": 0.297
+    },
+    "8": {
+     "posiciones": 300,
+     "decisivas": 216,
+     "aciertos_decisivas": 201,
+     "precision_decisivas": 93.06,
+     "valor_medio": {
+      "gana": 0.818,
+      "tablas": 0.033,
+      "pierde": -0.586
+     },
+     "signo_correcto": 98.33,
+     "error_abs_medio": 0.197
+    },
+    "9": {
+     "posiciones": 300,
+     "decisivas": 198,
+     "aciertos_decisivas": 182,
+     "precision_decisivas": 91.92,
+     "valor_medio": {
+      "gana": 0.54,
+      "tablas": -0.101,
+      "pierde": -0.798
+     },
+     "signo_correcto": 89.64,
+     "error_abs_medio": 0.306
+    },
+    "10": {
+     "posiciones": 300,
+     "decisivas": 237,
+     "aciertos_decisivas": 220,
+     "precision_decisivas": 92.83,
+     "valor_medio": {
+      "gana": 0.787,
+      "tablas": 0.098,
+      "pierde": -0.512
+     },
+     "signo_correcto": 95.42,
+     "error_abs_medio": 0.235
+    },
+    "11": {
+     "posiciones": 300,
+     "decisivas": 209,
+     "aciertos_decisivas": 193,
+     "precision_decisivas": 92.34,
+     "valor_medio": {
+      "gana": 0.515,
+      "tablas": -0.142,
+      "pierde": -0.759
+     },
+     "signo_correcto": 88.44,
+     "error_abs_medio": 0.35
+    },
+    "12": {
+     "posiciones": 300,
+     "decisivas": 215,
+     "aciertos_decisivas": 204,
+     "precision_decisivas": 94.88,
+     "valor_medio": {
+      "gana": 0.723,
+      "tablas": 0.055,
+      "pierde": -0.582
+     },
+     "signo_correcto": 93.9,
+     "error_abs_medio": 0.269
+    },
+    "13": {
+     "posiciones": 300,
+     "decisivas": 201,
+     "aciertos_decisivas": 182,
+     "precision_decisivas": 90.55,
+     "valor_medio": {
+      "gana": 0.502,
+      "tablas": -0.071,
+      "pierde": -0.695
+     },
+     "signo_correcto": 87.17,
+     "error_abs_medio": 0.352
+    },
+    "14": {
+     "posiciones": 300,
+     "decisivas": 209,
+     "aciertos_decisivas": 183,
+     "precision_decisivas": 87.56,
+     "valor_medio": {
+      "gana": 0.653,
+      "tablas": 0.071,
+      "pierde": -0.534
+     },
+     "signo_correcto": 91.07,
+     "error_abs_medio": 0.3
+    },
+    "15": {
+     "posiciones": 300,
+     "decisivas": 206,
+     "aciertos_decisivas": 191,
+     "precision_decisivas": 92.72,
+     "valor_medio": {
+      "gana": 0.453,
+      "tablas": -0.082,
+      "pierde": -0.653
+     },
+     "signo_correcto": 84.41,
+     "error_abs_medio": 0.339
+    },
+    "16": {
+     "posiciones": 300,
+     "decisivas": 215,
+     "aciertos_decisivas": 202,
+     "precision_decisivas": 93.95,
+     "valor_medio": {
+      "gana": 0.562,
+      "tablas": 0.019,
+      "pierde": -0.346
+     },
+     "signo_correcto": 90.86,
+     "error_abs_medio": 0.312
+    },
+    "17": {
+     "posiciones": 300,
+     "decisivas": 196,
+     "aciertos_decisivas": 183,
+     "precision_decisivas": 93.37,
+     "valor_medio": {
+      "gana": 0.397,
+      "tablas": -0.023,
+      "pierde": -0.43
+     },
+     "signo_correcto": 81.38,
+     "error_abs_medio": 0.31
+    },
+    "18": {
+     "posiciones": 300,
+     "decisivas": 181,
+     "aciertos_decisivas": 168,
+     "precision_decisivas": 92.82,
+     "valor_medio": {
+      "gana": 0.4,
+      "tablas": 0.001,
+      "pierde": -0.358
+     },
+     "signo_correcto": 82.31,
+     "error_abs_medio": 0.277
+    },
+    "19": {
+     "posiciones": 300,
+     "decisivas": 169,
+     "aciertos_decisivas": 159,
+     "precision_decisivas": 94.08,
+     "valor_medio": {
+      "gana": 0.359,
+      "tablas": -0.003,
+      "pierde": -0.353
+     },
+     "signo_correcto": 81.48,
+     "error_abs_medio": 0.239
+    },
+    "20": {
+     "posiciones": 300,
+     "decisivas": 153,
+     "aciertos_decisivas": 145,
+     "precision_decisivas": 94.77,
+     "valor_medio": {
+      "gana": 0.366,
+      "tablas": 0.004,
+      "pierde": -0.402
+     },
+     "signo_correcto": 79.38,
+     "error_abs_medio": 0.218
+    }
+   }
+  }
+ },
+ "por_fichas": {
+  "5-8": {
+   "posiciones": 2400,
+   "decisivas": 1775,
+   "aciertos_decisivas": 1552,
+   "precision_decisivas": 87.44,
+   "valor_medio": {
+    "gana": 0.678,
+    "tablas": -0.024,
+    "pierde": -0.688
+   },
+   "signo_correcto": 96.05,
+   "error_abs_medio": 0.264
+  },
+  "9-12": {
+   "posiciones": 2400,
+   "decisivas": 1757,
+   "aciertos_decisivas": 1623,
+   "precision_decisivas": 92.37,
+   "valor_medio": {
+    "gana": 0.648,
+    "tablas": -0.029,
+    "pierde": -0.625
+   },
+   "signo_correcto": 91.85,
+   "error_abs_medio": 0.308
+  },
+  "13-16": {
+   "posiciones": 2400,
+   "decisivas": 1669,
+   "aciertos_decisivas": 1522,
+   "precision_decisivas": 91.19,
+   "valor_medio": {
+    "gana": 0.603,
+    "tablas": -0.02,
+    "pierde": -0.55
+   },
+   "signo_correcto": 89.25,
+   "error_abs_medio": 0.339
+  },
+  "17-20": {
+   "posiciones": 2400,
+   "decisivas": 1604,
+   "aciertos_decisivas": 1498,
+   "precision_decisivas": 93.39,
+   "valor_medio": {
+    "gana": 0.502,
+    "tablas": -0.012,
+    "pierde": -0.41
+   },
+   "signo_correcto": 84.04,
+   "error_abs_medio": 0.34
+  }
+ },
+ "agente": "red:largo1_s3_final"
+}

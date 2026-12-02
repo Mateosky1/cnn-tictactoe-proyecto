@@ -1,0 +1,30 @@
+{
+ "posiciones": 10660,
+ "decisivas": 9470,
+ "precision_todas": 90.48,
+ "precision_decisivas": 89.28,
+ "errores": 1015,
+ "por_fichas": {
+  "0": {
+   "decisivas": 0,
+   "precision": null
+  },
+  "1": {
+   "decisivas": 5,
+   "precision": 100.0
+  },
+  "2": {
+   "decisivas": 71,
+   "precision": 97.18
+  },
+  "3": {
+   "decisivas": 731,
+   "precision": 90.7
+  },
+  "4": {
+   "decisivas": 8663,
+   "precision": 89.09
+  }
+ },
+ "agente": "red:abl_completo_s1_final"
+}

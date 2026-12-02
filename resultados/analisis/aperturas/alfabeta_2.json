@@ -1,0 +1,30 @@
+{
+ "posiciones": 10660,
+ "decisivas": 9470,
+ "precision_todas": 74.1,
+ "precision_decisivas": 70.84,
+ "errores": 2761,
+ "por_fichas": {
+  "0": {
+   "decisivas": 0,
+   "precision": null
+  },
+  "1": {
+   "decisivas": 5,
+   "precision": 60.0
+  },
+  "2": {
+   "decisivas": 71,
+   "precision": 49.3
+  },
+  "3": {
+   "decisivas": 731,
+   "precision": 67.03
+  },
+  "4": {
+   "decisivas": 8663,
+   "precision": 71.35
+  }
+ },
+ "agente": "alfabeta:2"
+}

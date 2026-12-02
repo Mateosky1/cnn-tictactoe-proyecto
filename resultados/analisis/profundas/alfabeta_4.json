@@ -1,0 +1,245 @@
+{
+ "total": {
+  "posiciones": 9600,
+  "decisivas": 6805,
+  "aciertos_decisivas": 6667,
+  "precision_decisivas": 97.97
+ },
+ "por_fuente": {
+  "azar": {
+   "posiciones": 4800,
+   "decisivas": 3608,
+   "aciertos_decisivas": 3508,
+   "precision_decisivas": 97.23,
+   "por_fichas": {
+    "5": {
+     "posiciones": 300,
+     "decisivas": 232,
+     "aciertos_decisivas": 178,
+     "precision_decisivas": 76.72
+    },
+    "6": {
+     "posiciones": 300,
+     "decisivas": 263,
+     "aciertos_decisivas": 239,
+     "precision_decisivas": 90.87
+    },
+    "7": {
+     "posiciones": 300,
+     "decisivas": 226,
+     "aciertos_decisivas": 210,
+     "precision_decisivas": 92.92
+    },
+    "8": {
+     "posiciones": 300,
+     "decisivas": 246,
+     "aciertos_decisivas": 244,
+     "precision_decisivas": 99.19
+    },
+    "9": {
+     "posiciones": 300,
+     "decisivas": 225,
+     "aciertos_decisivas": 221,
+     "precision_decisivas": 98.22
+    },
+    "10": {
+     "posiciones": 300,
+     "decisivas": 234,
+     "aciertos_decisivas": 234,
+     "precision_decisivas": 100.0
+    },
+    "11": {
+     "posiciones": 300,
+     "decisivas": 217,
+     "aciertos_decisivas": 217,
+     "precision_decisivas": 100.0
+    },
+    "12": {
+     "posiciones": 300,
+     "decisivas": 222,
+     "aciertos_decisivas": 222,
+     "precision_decisivas": 100.0
+    },
+    "13": {
+     "posiciones": 300,
+     "decisivas": 203,
+     "aciertos_decisivas": 203,
+     "precision_decisivas": 100.0
+    },
+    "14": {
+     "posiciones": 300,
+     "decisivas": 216,
+     "aciertos_decisivas": 216,
+     "precision_decisivas": 100.0
+    },
+    "15": {
+     "posiciones": 300,
+     "decisivas": 207,
+     "aciertos_decisivas": 207,
+     "precision_decisivas": 100.0
+    },
+    "16": {
+     "posiciones": 300,
+     "decisivas": 212,
+     "aciertos_decisivas": 212,
+     "precision_decisivas": 100.0
+    },
+    "17": {
+     "posiciones": 300,
+     "decisivas": 212,
+     "aciertos_decisivas": 212,
+     "precision_decisivas": 100.0
+    },
+    "18": {
+     "posiciones": 300,
+     "decisivas": 226,
+     "aciertos_decisivas": 226,
+     "precision_decisivas": 100.0
+    },
+    "19": {
+     "posiciones": 300,
+     "decisivas": 233,
+     "aciertos_decisivas": 233,
+     "precision_decisivas": 100.0
+    },
+    "20": {
+     "posiciones": 300,
+     "decisivas": 234,
+     "aciertos_decisivas": 234,
+     "precision_decisivas": 100.0
+    }
+   }
+  },
+  "plausible": {
+   "posiciones": 4800,
+   "decisivas": 3197,
+   "aciertos_decisivas": 3159,
+   "precision_decisivas": 98.81,
+   "por_fichas": {
+    "5": {
+     "posiciones": 300,
+     "decisivas": 194,
+     "aciertos_decisivas": 173,
+     "precision_decisivas": 89.18
+    },
+    "6": {
+     "posiciones": 300,
+     "decisivas": 210,
+     "aciertos_decisivas": 198,
+     "precision_decisivas": 94.29
+    },
+    "7": {
+     "posiciones": 300,
+     "decisivas": 188,
+     "aciertos_decisivas": 184,
+     "precision_decisivas": 97.87
+    },
+    "8": {
+     "posiciones": 300,
+     "decisivas": 216,
+     "aciertos_decisivas": 215,
+     "precision_decisivas": 99.54
+    },
+    "9": {
+     "posiciones": 300,
+     "decisivas": 198,
+     "aciertos_decisivas": 198,
+     "precision_decisivas": 100.0
+    },
+    "10": {
+     "posiciones": 300,
+     "decisivas": 237,
+     "aciertos_decisivas": 237,
+     "precision_decisivas": 100.0
+    },
+    "11": {
+     "posiciones": 300,
+     "decisivas": 209,
+     "aciertos_decisivas": 209,
+     "precision_decisivas": 100.0
+    },
+    "12": {
+     "posiciones": 300,
+     "decisivas": 215,
+     "aciertos_decisivas": 215,
+     "precision_decisivas": 100.0
+    },
+    "13": {
+     "posiciones": 300,
+     "decisivas": 201,
+     "aciertos_decisivas": 201,
+     "precision_decisivas": 100.0
+    },
+    "14": {
+     "posiciones": 300,
+     "decisivas": 209,
+     "aciertos_decisivas": 209,
+     "precision_decisivas": 100.0
+    },
+    "15": {
+     "posiciones": 300,
+     "decisivas": 206,
+     "aciertos_decisivas": 206,
+     "precision_decisivas": 100.0
+    },
+    "16": {
+     "posiciones": 300,
+     "decisivas": 215,
+     "aciertos_decisivas": 215,
+     "precision_decisivas": 100.0
+    },
+    "17": {
+     "posiciones": 300,
+     "decisivas": 196,
+     "aciertos_decisivas": 196,
+     "precision_decisivas": 100.0
+    },
+    "18": {
+     "posiciones": 300,
+     "decisivas": 181,
+     "aciertos_decisivas": 181,
+     "precision_decisivas": 100.0
+    },
+    "19": {
+     "posiciones": 300,
+     "decisivas": 169,
+     "aciertos_decisivas": 169,
+     "precision_decisivas": 100.0
+    },
+    "20": {
+     "posiciones": 300,
+     "decisivas": 153,
+     "aciertos_decisivas": 153,
+     "precision_decisivas": 100.0
+    }
+   }
+  }
+ },
+ "por_fichas": {
+  "5-8": {
+   "posiciones": 2400,
+   "decisivas": 1775,
+   "aciertos_decisivas": 1641,
+   "precision_decisivas": 92.45
+  },
+  "9-12": {
+   "posiciones": 2400,
+   "decisivas": 1757,
+   "aciertos_decisivas": 1753,
+   "precision_decisivas": 99.77
+  },
+  "13-16": {
+   "posiciones": 2400,
+   "decisivas": 1669,
+   "aciertos_decisivas": 1669,
+   "precision_decisivas": 100.0
+  },
+  "17-20": {
+   "posiciones": 2400,
+   "decisivas": 1604,
+   "aciertos_decisivas": 1604,
+   "precision_decisivas": 100.0
+  }
+ },
+ "agente": "alfabeta:4"
+}

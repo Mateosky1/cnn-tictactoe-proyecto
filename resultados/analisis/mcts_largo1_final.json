@@ -1,0 +1,21 @@
+{
+ "0": {
+  "precision": 91.4,
+  "n": 1000
+ },
+ "50": {
+  "precision": 92.4,
+  "n": 1000,
+  "ms_por_jugada": 80.4
+ },
+ "200": {
+  "precision": 92.9,
+  "n": 1000,
+  "ms_por_jugada": 237.7
+ },
+ "800": {
+  "precision": 94.0,
+  "n": 1000,
+  "ms_por_jugada": 813.6
+ }
+}

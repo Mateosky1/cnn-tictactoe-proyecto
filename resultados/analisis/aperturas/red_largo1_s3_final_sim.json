@@ -1,0 +1,30 @@
+{
+ "posiciones": 10660,
+ "decisivas": 9470,
+ "precision_todas": 93.56,
+ "precision_decisivas": 92.75,
+ "errores": 687,
+ "por_fichas": {
+  "0": {
+   "decisivas": 0,
+   "precision": null
+  },
+  "1": {
+   "decisivas": 5,
+   "precision": 100.0
+  },
+  "2": {
+   "decisivas": 71,
+   "precision": 98.59
+  },
+  "3": {
+   "decisivas": 731,
+   "precision": 94.39
+  },
+  "4": {
+   "decisivas": 8663,
+   "precision": 92.55
+  }
+ },
+ "agente": "red:largo1_s3_final:sim"
+}
