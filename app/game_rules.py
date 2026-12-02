@@ -1,8 +1,13 @@
-"""Pure 5x5 / 4-in-a-row game rules for the no-search experiments."""
+"""Pure 4-in-a-row game rules for the no-search experiments.
+
+The board is 5x5 unless the environment variable TABLERO_N says otherwise (e.g. TABLERO_N=6 for the
+(6,6,4) game). Everything else in the project reads the size from here.
+"""
+import os
 from dataclasses import dataclass, field
 
-BOARD_N = 5
-CELLS = 25
+BOARD_N = int(os.environ.get('TABLERO_N', '5'))
+CELLS = BOARD_N * BOARD_N
 WIN_LEN = 4
 EMPTY, P1, P2 = 0, 1, 2
 DIRS = ((0,1),(1,0),(1,1),(1,-1))

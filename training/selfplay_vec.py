@@ -8,9 +8,12 @@ Pure neural self-play machinery:
   therefore exactly on-policy for PPO and the data is symmetry-augmented for free.
 - no lookahead of any kind: a move is sampled (or argmax'ed) from the policy output.
 """
+import os
+
 import numpy as np
 
-BOARD_N, N, WIN_LEN = 5, 25, 4
+BOARD_N = int(os.environ.get('TABLERO_N', '5'))   # same variable as app/game_rules.py
+N, WIN_LEN = BOARD_N * BOARD_N, 4
 
 
 def _lines():

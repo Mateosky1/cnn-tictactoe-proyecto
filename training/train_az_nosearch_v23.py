@@ -40,7 +40,7 @@ def as_policy(model, dev):
     @torch.inference_mode()
     def f(x):
         model.eval()
-        t = torch.from_numpy(np.ascontiguousarray(x)).reshape(-1, 3, 5, 5).to(dev)
+        t = torch.from_numpy(np.ascontiguousarray(x)).reshape(-1, 3, sv.BOARD_N, sv.BOARD_N).to(dev)
         lg, v = model(t)
         return lg.cpu().numpy(), v.cpu().numpy()
     return f
@@ -48,7 +48,7 @@ def as_policy(model, dev):
 
 def ppo_update(model, opt, b, a, ent_coef, dev):
     T = lambda k: torch.from_numpy(b[k]).to(dev)
-    X = T('x').reshape(-1, 3, 5, 5)
+    X = T('x').reshape(-1, 3, sv.BOARD_N, sv.BOARD_N)
     A, OLP, OV, RET = T('a'), T('oldlp'), T('v'), T('ret')
     ADV = T('adv'); ADV = (ADV - ADV.mean()) / (ADV.std(unbiased=False) + 1e-6)
     n = len(A); model.train(); stats = {}
@@ -58,7 +58,7 @@ def ppo_update(model, opt, b, a, ent_coef, dev):
         for s in range(0, n, a.minibatch):
             i = order[s:s + a.minibatch]
             logits, v = model(X[i])
-            legal = X[i][:, 2].reshape(len(i), 25) > 0.5
+            legal = X[i][:, 2].reshape(len(i), sv.N) > 0.5
             logp = F.log_softmax(logits.masked_fill(~legal, -1e9), 1)
             ch = logp.gather(1, A[i][:, None])[:, 0]
             ratio = torch.exp(ch - OLP[i])
@@ -84,14 +84,14 @@ def collect(model, pool, a, rng, dev):
     n_lg = int(a.games * a.pool_prob) if pool else 0
     n_self = a.games - n_lg
     steps, winner, selfw = [], [], None
-    s, w, _ = sv.run_games(cur, cur, True, True, n_self, rng, a.max_open)
+    s, w, _ = sv.run_games(cur, cur, True, True, n_self, rng, a.max_open, sym=not a.no_sym_aug)
     steps += s; winner += list(w); selfw = w
     chunk = max(16, min(64, n_lg // 2)); chunk -= chunk % 2
     for _ in range(max(1, n_lg // chunk) if n_lg > 0 else 0):
         opp = as_policy(random.choice(pool), dev)
-        s, w, _ = sv.run_games(cur, opp, True, False, chunk // 2, rng, a.max_open)
+        s, w, _ = sv.run_games(cur, opp, True, False, chunk // 2, rng, a.max_open, sym=not a.no_sym_aug)
         steps += s; winner += list(w)
-        s, w, _ = sv.run_games(opp, cur, False, True, chunk // 2, rng, a.max_open)
+        s, w, _ = sv.run_games(opp, cur, False, True, chunk // 2, rng, a.max_open, sym=not a.no_sym_aug)
         steps += s; winner += list(w)
     return sv.build_batch(steps, np.asarray(winner), a.gamma, a.gae_lambda), selfw
 
@@ -128,6 +128,9 @@ def main():
     ap.add_argument('--max-open', type=int, default=4)
     ap.add_argument('--pool-every', type=int, default=25); ap.add_argument('--pool-size', type=int, default=12)
     ap.add_argument('--pool-prob', type=float, default=.25)
+    # ablaciones: quitar una pieza a la vez
+    ap.add_argument('--no-sym-aug', action='store_true', help='ablacion: sin aumento por simetrias D4 en el self-play')
+    ap.add_argument('--no-residual', action='store_true', help='ablacion: bloques sin atajo residual')
     ap.add_argument('--eval-every', type=int, default=200); ap.add_argument('--eval-games', type=int, default=100)
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
@@ -144,14 +147,14 @@ def main():
     md, od = os.path.join(root, 'modelos'), os.path.join(root, 'resultados', a.out)
     os.makedirs(md, exist_ok=True); os.makedirs(od, exist_ok=True)
 
-    model = AZResNet(a.channels, a.blocks, a.policy_head).to(dev)
+    model = AZResNet(a.channels, a.blocks, a.policy_head, not a.no_residual).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     manifest = {'algorithm': 'AZ-NoSearch-v24-ResidualCNN-PPO', 'canonical_alphazero': False,
                 'mcts_used': False, 'oracle_used_for_training': False, 'search_used_for_training': False,
                 'minimax_used_for_training': False, 'teacher_used_for_training': False,
                 'initialization': 'random', 'training_opponents': 'current_network_and_own_snapshots_only',
                 'policy_training': 'on_policy_ppo_gae_both_sides_of_self_play',
-                'symmetry_augmentation': 'random_D4_view_per_decision_stored_on_policy',
+                'symmetry_augmentation': 'none (ablation)' if a.no_sym_aug else 'random_D4_view_per_decision_stored_on_policy',
                 'final_inference': 'one_forward_plus_legal_argmax', 'args': vars(a)}
     json.dump(manifest, open(os.path.join(od, 'purity_manifest.json'), 'w'), indent=2)
 
